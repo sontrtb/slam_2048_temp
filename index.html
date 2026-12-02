@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Privacy Policy &amp; Terms Router</title>
     <meta name="description"
-        content="Official Privacy Policy and Terms of Service portal for mobile games, including Slam 2048 and Snake Trix.">
+        content="Official Privacy Policy and Terms of Service portal for mobile games, including Slam 2048, Snake Trix, and Drop Ball.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0e1320" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
@@ -25,10 +25,12 @@
              ?game=slam-2048  ->  slam-2048.html
              ?game=snake      ->  snake-trix.html
              ?game=trix       ->  snake-trix.html
+             ?game=drop-ball  ->  drop-ball.html
            Supports hash routing:
              #slam-2048       ->  slam-2048.html
              #snake           ->  snake-trix.html
              #trix            ->  snake-trix.html
+             #drop-ball       ->  drop-ball.html
         */
         (function () {
             var params = new URLSearchParams(window.location.search);
@@ -46,7 +48,11 @@
                 'block-trix': 'snake-trix.html',
                 'blocktrix': 'snake-trix.html',
                 'tetris': 'snake-trix.html',
-                'brick': 'snake-trix.html'
+                'brick': 'snake-trix.html',
+                'drop-ball': 'drop-ball.html',
+                'dropball': 'drop-ball.html',
+                'drop': 'drop-ball.html',
+                'ball': 'drop-ball.html'
             };
 
             var target = null;
@@ -56,6 +62,8 @@
                 target = 'slam-2048.html';
             } else if (hash.includes('snake') || hash.includes('trix') || hash.includes('tetris') || hash.includes('brick')) {
                 target = 'snake-trix.html';
+            } else if (hash.includes('drop') || hash.includes('ball')) {
+                target = 'drop-ball.html';
             }
 
             if (target) {
@@ -244,6 +252,10 @@
             background: linear-gradient(90deg, #10b981, #00e5ff, #a855f7);
         }
 
+        .card.dropball::before {
+            background: linear-gradient(90deg, #38bdf8, #fb7185, #fbbf24);
+        }
+
         .card:hover {
             transform: translateY(-4px);
             border-color: var(--border-hover);
@@ -288,6 +300,42 @@
             width: 16px;
             height: 16px;
             border-radius: 4px;
+        }
+
+        .card-icon.dropball {
+            background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+            position: relative;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.38);
+        }
+
+        .card-icon.dropball .orb {
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-icon.dropball .orb-1 {
+            width: 18px;
+            height: 18px;
+            background: #fb7185;
+            top: 9px;
+            left: 20px;
+        }
+
+        .card-icon.dropball .orb-2 {
+            width: 15px;
+            height: 15px;
+            background: #fbbf24;
+            bottom: 10px;
+            left: 11px;
+        }
+
+        .card-icon.dropball .orb-3 {
+            width: 15px;
+            height: 15px;
+            background: #a78bfa;
+            bottom: 10px;
+            right: 11px;
         }
 
         .card-title-group h2 {
@@ -337,6 +385,12 @@
             color: #edc22e;
         }
 
+        .badge.all-ages {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.32);
+            color: var(--primary);
+        }
+
         .card-desc {
             color: var(--text-muted);
             font-size: .98rem;
@@ -375,6 +429,11 @@
         .btn-main.trix-btn {
             background: linear-gradient(135deg, #10b981, #00e5ff);
             color: #0b0f19;
+        }
+
+        .btn-main.dropball-btn {
+            background: linear-gradient(135deg, #38bdf8, #fb7185);
+            color: #ffffff;
         }
 
         .btn-main:hover {
@@ -505,6 +564,44 @@
                             <a href="snake-trix.html#privacy">Privacy Policy</a>
                             <span>&bull;</span>
                             <a href="snake-trix.html#terms">Terms of Service</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 3: Drop Ball -->
+                <article class="card dropball">
+                    <div class="card-header">
+                        <div class="card-icon dropball" aria-hidden="true">
+                            <span class="orb orb-1"></span>
+                            <span class="orb orb-2"></span>
+                            <span class="orb orb-3"></span>
+                        </div>
+                        <div class="card-title-group">
+                            <h2>Drop Ball</h2>
+                            <span class="card-tag">Casual Arcade Game</span>
+                        </div>
+                    </div>
+
+                    <div class="card-badges">
+                        <span class="badge admob">Google AdMob</span>
+                        <span class="badge all-ages">All Ages</span>
+                        <span class="badge offline">No Login</span>
+                        <span class="badge">Android</span>
+                    </div>
+
+                    <p class="card-desc">
+                        Fun casual ball-dropping arcade game for everyone. No login required and zero personal data collected by the developer, supported by Google AdMob ads.
+                    </p>
+
+                    <div class="card-actions">
+                        <a href="drop-ball.html" class="btn-main dropball-btn">
+                            View Drop Ball Policy
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                        <div class="sub-links">
+                            <a href="drop-ball.html#privacy">Privacy Policy</a>
+                            <span>&bull;</span>
+                            <a href="drop-ball.html#terms">Terms of Service</a>
                         </div>
                     </div>
                 </article>
